@@ -1,0 +1,22 @@
+x + y + (z)
+x+y+z+w = ((x+y)+z)+w
+
+
+
+a * a + b * a + (a * b + b * b)
+
+x + y + (z + w)
+
+(a) + (z + w)
+
+aplico \l add_assoc
+
+(a + z) + w
+
+((x + y) + z) + w
+
+x + y + z + w
+
+---
+
+a * a + (b * a + a * b) + b * b
