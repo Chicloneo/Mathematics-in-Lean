@@ -119,7 +119,18 @@ example : (a + b) * (c + d) = a * c + a * d + b * c + b * d := by
 -- EXAMPLES.
 
 example (a b : ℝ) : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by
-  sorry
+  calc
+    (a + b) * (a - b) = a * a - a * b + b * a - b * b := by
+      rw [add_mul, mul_sub, mul_sub, ← add_sub_assoc]
+    _ = a * a + -b * a + b * a - b * b := by
+      rw [mul_comm a b, sub_eq_add_neg (a*a), neg_mul]
+    -- Ahora tengo -ba+ba, pero sub_self busca ba-ba, así que hay que permutarlos
+    _ = a * a + (b * a - b * a) - b * b := by
+      rw [add_assoc, neg_mul, neg_add_eq_sub (b*a) (b*a)]
+    _ = a * a - b * b := by
+      rw [sub_self, add_zero]
+    _ = a ^ 2 - b ^ 2 := by
+      rw [pow_two, pow_two]
 
 #check pow_two a
 #check mul_sub a b c
