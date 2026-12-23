@@ -120,6 +120,8 @@ example : (a + b) * (c + d) = a * c + a * d + b * c + b * d := by
 
 example (a b : ℝ) : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by
   calc
+    -- calc nos permite leer el código con pasos e igualdades intermedias,
+    -- como si fuera una demostración a papel
     (a + b) * (a - b) = a * a - a * b + b * a - b * b := by
       rw [add_mul, mul_sub, mul_sub, ← add_sub_assoc]
     _ = a * a + -b * a + b * a - b * b := by
