@@ -71,8 +71,9 @@ theorem mul_zero (a : R) : a * 0 = 0 := by
 theorem zero_mul (a : R) : 0 * a = 0 := by
   have h : 0 * a + 0 * a = 0 + 0 * a := by
     rw [← add_mul, add_zero, zero_add]
-    --También se podría hacer en otra línea con
+    --También se podría hacer, en lugar de zero_add, en otra línea con
     -- nth_rw 1 [← zero_add (0*a)]
+    -- Pero esto es demasiado enrevesado
   rw [add_right_cancel h]
 
 theorem neg_eq_of_add_eq_zero {a b : R} (h : a + b = 0) : -a = b := by
