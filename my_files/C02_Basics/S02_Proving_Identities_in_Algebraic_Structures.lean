@@ -28,6 +28,7 @@ example : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b := by ring
 
 example : (a + b) * (a - b) = a ^ 2 - b ^ 2 := by ring
 
+-- En el siguiente ejemplo no podemos usar "ring" directamente, porque necesitamos aplicar las dos hipótesis antes, ya que ring no sabe nada sobre c
 example (hyp : c = d * a + b) (hyp' : b = a * d) : c = 2 * a * d := by
   rw [hyp, hyp']
   ring
@@ -144,4 +145,3 @@ theorem mul_inv_rev (a b : G) : (a * b)⁻¹ = b⁻¹ * a⁻¹ := by
 end MyGroup
 
 end
-
