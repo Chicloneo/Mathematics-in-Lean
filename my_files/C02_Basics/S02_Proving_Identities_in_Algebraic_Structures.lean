@@ -79,8 +79,26 @@ theorem zero_mul (a : R) : 0 * a = 0 := by
 theorem neg_eq_of_add_eq_zero {a b : R} (h : a + b = 0) : -a = b := by
   rw [← neg_add_cancel_left a b, h, add_zero]
 
+-- `rw` sustituye y luego intenta `rfl` (cierra `a = a` solo)
+example (a : Nat) : a + 0 = a := by
+  rw [Nat.add_zero]
+
+-- `rewrite` solo sustituye: sin `rfl`, falla por `unsolved goals`
+example (a : Nat) : a + 0 = a := by
+  rewrite [Nat.add_zero]
+  rfl
+
+-- Un bloque `by` no aplica `rfl` al final por sí solo
+example (a : Nat) : a = a := by
+  change a = a
+  rfl
+
+
 theorem eq_neg_of_add_eq_zero {a b : R} (h : a + b = 0) : a = -b := by
-  rw [← neg_add_cancel_right a b, add_comm a (-b), add_assoc, h, add_zero]
+  -- También funciona con esto
+  -- rw [← neg_add_cancel_right a b, add_comm a (-b), add_assoc, h, add_zero]
+  apply Eq.symm
+  rw []
 
 theorem neg_zero : (-0 : R) = 0 := by
   apply neg_eq_of_add_eq_zero
